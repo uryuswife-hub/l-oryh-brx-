@@ -1,74 +1,56 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOVE.exe 💗</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Words in Bloom — A Bouquet of Love</title>
 <style>
-body {
-  background: #fff0f6;
-  color: #d63384;
-  font-family: sans-serif;
-  text-align: center;
-  padding: 50px 20px;
-}
-.card {
-  background: white;
-  padding: 28px 20px;
-  border-radius: 25px;
-  max-width: 400px;
-  margin: auto;
-  box-shadow: 0 5px 25px #ffb6d955;
-}
-button {
-  background: #ff85b3;
-  color: white;
-  border: none;
-  border-radius: 20px;
-  padding: 13px 22px;
-  margin: 8px;
-  font-size: 16px;
-  cursor: pointer;
-}
-#message { white-space: pre-line; }
+:root{--ivory:#f5f0df;--gold:#c9b98c;--muted:#a9a18f}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050608;color:var(--ivory);font-family:Georgia,'Noto Serif Thai',serif}#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}.veil{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 20%,rgba(0,0,0,.22) 72%,#020304 130%)}.top{position:fixed;top:clamp(20px,5vh,52px);left:0;right:0;text-align:center;pointer-events:none;padding:0 16px}.eyebrow{font:10px/1.5 Arial,sans-serif;letter-spacing:.42em;color:#c6b991;text-transform:uppercase}.top h1{font-weight:400;font-size:clamp(26px,5vw,48px);letter-spacing:.09em;margin:10px 0 5px;text-shadow:0 0 25px #b5a67b55}.sub{font-size:12px;letter-spacing:.15em;color:#aaa391}.bottom{position:fixed;bottom:clamp(18px,4vh,38px);left:0;right:0;text-align:center;pointer-events:none}.message{font-size:clamp(13px,2vw,17px);letter-spacing:.08em;color:#e7dfc9;text-shadow:0 0 18px #fff5}.hint{font:9px Arial,sans-serif;letter-spacing:.22em;color:#817b6d;margin-top:12px}.controls{position:fixed;right:18px;bottom:22px;display:flex;gap:8px;pointer-events:auto}.controls button{border:1px solid #b9ad8a55;background:#0c0d0e99;color:#d9d0b9;border-radius:30px;padding:9px 13px;font:10px Arial,sans-serif;letter-spacing:.12em;backdrop-filter:blur(8px)}.controls button:active{background:#353126}.loading{position:fixed;inset:0;display:grid;place-items:center;background:#050608;z-index:5;transition:opacity 1s}.loading.hide{opacity:0;pointer-events:none}.loading span{font:10px Arial,sans-serif;letter-spacing:.35em;color:#c8b98f}.grain{position:fixed;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+@media(max-width:600px){.controls{right:50%;transform:translateX(50%);bottom:12px}.bottom{bottom:65px}.top{top:22px}}
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>LOVE.exe 💗</h1>
-  <p>มีบางอย่างอยากบอกเธอ...</p>
-  <div id="message">Are you ready?</div>
-  <button onclick="start()">เปิดอ่านข้อความ 💌</button>
-  <div id="answer" hidden>
-    <h3>กลับมาเป็นแฟนเค้าอีกครั้งได้มั้ย?</h3>
-    <button onclick="yes()">ตกลง</button>
-    <button onclick="no()">ตกลง</button>
-  </div>
-</div>
-<script>
-function start() {
-  document.getElementById("message").innerText =
-    "เค้ารู้ว่าเราผ่านเรื่องแย่ ๆ มาด้วยกัน...\n" +
-    "เค้าไม่อยากเสียเธอไปอีกแล้ว\n" +
-    "ครั้งนี้เค้าอยากแก้ไขตัวเองจริง ๆ\n" +
-    "และอยากเริ่มต้นใหม่กับเธอ ";
-  document.getElementById("answer").hidden = false;
-}
-function yes() {
-  document.getElementById("message").innerText =
-    "SYSTEM SUCCESS 💗\n" +
-    "แฟนเค้ากลับมาแล้ววว\n" +
-    "I LOVE YOU SO MUCH ♡";
-  document.getElementById("answer").hidden = true;
-}
-function no() {
-  document.getElementById("message").innerText =
-    "SYSTEM SUCCESS 💗\n" +
-    "แฟนเค้ากลับมาแล้ววว\n" +
-    "I LOVE YOU SO MUCH ♡";
-  document.getElementById("answer").hidden = true;
-}
-</script>
-</body>
-</html>
+<div id="scene"></div><div class="veil"></div><div class="grain"></div>
+<header class="top"><div class="eyebrow">A LITTLE UNIVERSE MADE OF WORDS</div><h1>Words in Bloom</h1><div class="sub">every letter is a little piece of love</div></header>
+<footer class="bottom"><div class="message">“ถ้อยคำทุกคำที่มีให้เธอ จะผลิบานอยู่ตรงนี้เสมอ”</div><div class="hint">DRAG TO TURN · TOUCH TO EXPLORE</div></footer>
+<div class="controls"><button id="bloom">REBLOOM</button><button id="turn">AUTO ROTATE · ON</button></div>
+<div class="loading" id="loading"><span>GROWING A BOUQUET OF WORDS…</span></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.querySelector('#scene');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x050608);
+const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,0,12.8);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xdfe5ef,1.55));const key=new THREE.PointLight(0xffe9c5,75,30);key.position.set(-3,5,7);scene.add(key);const rim=new THREE.PointLight(0xbac9e8,40,25);rim.position.set(4,1,-4);scene.add(rim);
+const bouquet=new THREE.Group();scene.add(bouquet);
+const words=['รักเธอ','คิดถึง','always','forever','you are my moon','ที่รัก','อยู่ตรงนี้','ใจของฉัน','my dear','แสงดาว','อบอุ่น','เพียงเธอ','รักเสมอ','ดวงใจ','ละมุน','with love'];
+const goldWords=['รัก','เธอ','ดาว','แสง','ใจ','always','forever'];
+function textTexture(text,color='#f7f2e4',fontSize=58){const c=document.createElement('canvas');c.width=1024;c.height=128;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.font=`500 ${fontSize}px Georgia, 'Noto Serif Thai', serif`;x.textAlign='center';x.textBaseline='middle';x.shadowColor=color;x.shadowBlur=7;x.fillStyle=color;x.fillText(text,512,65,1000);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;return t}
+const mats={white:new THREE.MeshBasicMaterial({map:textTexture('รักเธอ  ·  always  ·  คิดถึง  ·  forever  ·  ใจของฉัน  ·  ', '#f7f2e6'),transparent:true,depthWrite:false,side:THREE.DoubleSide}),gold:new THREE.MeshBasicMaterial({map:textTexture('with love  ✦  รักเสมอ  ✦  you are my moon  ✦  ', '#d9c99d'),transparent:true,depthWrite:false,side:THREE.DoubleSide}),soft:new THREE.MeshBasicMaterial({map:textTexture('ดวงใจ  ·  ละมุน  ·  อยู่ตรงนี้  ·  ', '#d9d5cb'),transparent:true,depthWrite:false,side:THREE.DoubleSide})};
+const plane=new THREE.PlaneGeometry(1,1);
+function strip(parent,mat,pos,scale,rot=0){const m=new THREE.Mesh(plane,mat);m.position.set(...pos);m.scale.set(scale[0],scale[1],1);m.rotation.z=rot;parent.add(m);return m}
+const animated=[];
+function petal(flower,angle,length,width,delay,mat){const g=new THREE.Group();g.rotation.z=angle;flower.add(g);for(let j=0;j<12;j++){const t=.12+j*.068;const w=Math.pow(Math.sin(Math.PI*t),.72)*width;const y=t*length;const curve=-.10*t*t;const row=strip(g,mat,[curve,y,.035+j*.001],[Math.max(.12,w*2.05),.105,1],-.08*t);row.userData.baseY=y;row.userData.delay=delay+j*.018;row.userData.baseScaleX=Math.max(.12,w*2.05);row.scale.y=.001;animated.push({obj:row,delay:row.userData.delay,sx:row.userData.baseScaleX,sy:.105});}return g}
+function flower(x,y,z,size,petals,phase){const f=new THREE.Group();f.position.set(x,y,z);f.scale.setScalar(size);bouquet.add(f);for(let i=0;i<petals;i++)petal(f,i*Math.PI*2/petals,1.55+(i%2)*.18,.43,phase+i*.055,i%3===0?mats.gold:mats.white);const center=new THREE.Group();f.add(center);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;strip(center,mats.gold,[Math.cos(a)*.13,Math.sin(a)*.13,.12],[.28,.055],a)}strip(center,mats.soft,[0,0,.15],[.34,.09]);return f}
+// Flowers are built from transparent text rows only: no solid petal meshes.
+flower(-1.45,.75,.2,1.05,8,.15);flower(0,1.15,0,1.23,9,.28);flower(1.45,.55,.1,.93,7,.38);flower(-.55,-.1,-.25,.78,8,.5);flower(.78,-.25,-.18,.72,8,.62);
+// Curving typography stems
+function textCurve(points,mat,count=26,width=.42){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));for(let i=0;i<count;i++){const t=i/(count-1),p=curve.getPoint(t),tan=curve.getTangent(t);const a=Math.atan2(tan.y,tan.x);const m=strip(bouquet,mat,[p.x,p.y,p.z],[width,.07],a);m.material=mat;}}
+textCurve([[-1.45,.72,.05],[-1.25,-.3,.05],[-.48,-2.55,.1]],mats.gold,35,.44);textCurve([[0,1.12,0],[.12,-.35,.1],[.05,-2.65,.1]],mats.white,38,.5);textCurve([[1.45,.52,.08],[1.2,-.65,.1],[.45,-2.55,.1]],mats.gold,35,.43);textCurve([[-.55,-.1,-.1],[-.5,-1.1,.1],[-.4,-2.55,.1]],mats.soft,25,.35);textCurve([[.78,-.25,-.12],[.72,-1.2,.1],[.38,-2.55,.1]],mats.soft,24,.35);
+// Leaves: text rows fan out into leaf silhouettes.
+function leaf(x,y,angle,s){const g=new THREE.Group();g.position.set(x,y,.15);g.rotation.z=angle;g.scale.setScalar(s);bouquet.add(g);for(let i=0;i<9;i++){const t=(i+1)/10,w=Math.sin(Math.PI*t)*.42;const m=strip(g,i%2?mats.soft:mats.gold,[0,t*.8,0],[w*2,.065],0);m.scale.y=.001;animated.push({obj:m,delay:.75+i*.012,sx:w*2,sy:.065})}}
+leaf(-.7,-1.2,2.7,1);leaf(.45,-1.4,.42,.9);leaf(-1.05,-.7,2.3,.7);leaf(.95,-.9,.75,.72);
+// Ribbon loops and tails made of flowing text strips.
+function ribbon(points,mat){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));for(let i=0;i<30;i++){const t=i/29,p=curve.getPoint(t),tan=curve.getTangent(t);strip(bouquet,mat,[p.x,p.y,p.z],[.34,.09],Math.atan2(tan.y,tan.x));}}
+ribbon([[-.25,-1.72,.5],[-1.1,-1.25,.5],[-1.25,-1.75,.5],[-.55,-1.95,.5]],mats.gold);ribbon([[.22,-1.72,.5],[1.05,-1.25,.5],[1.22,-1.7,.5],[.55,-1.96,.5]],mats.gold);ribbon([[-.18,-1.85,.5],[-.5,-2.3,.5],[-.65,-2.7,.5]],mats.white);ribbon([[.18,-1.85,.5],[.52,-2.3,.5],[.7,-2.7,.5]],mats.white);
+// Moths and butterflies: wings are separate text rows, never solid wing shapes.
+const flyers=[];function moth(x,y,z,scale,phase){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale);scene.add(g);for(const side of [-1,1]){for(let j=0;j<8;j++){const t=(j+1)/9,w=Math.sin(Math.PI*t)*.43;const row=strip(g,j%2?mats.soft:mats.white,[side*(.12+w*.48),t*.48,.02+j*.001],[w,.055],side*.42);row.rotation.y=side*.15;}}strip(g,mats.gold,[0,0,.08],[.12,.42],0);flyers.push({g,phase});}
+moth(-2.6,.2,1.2,.7,.2);moth(2.45,1.65,.8,.55,2.2);moth(2.2,-.9,1.4,.42,4.1);
+// Floating typographic dust
+const dust=new THREE.Group();scene.add(dust);for(let i=0;i<42;i++){const a=strip(dust,i%4?mats.soft:mats.gold,[(Math.random()-.5)*8,(Math.random()-.5)*6,-1-Math.random()*2],[.15+Math.random()*.2,.035],Math.random());a.material.opacity=.35+Math.random()*.4;}
+let auto=true,drag=false,lastX=0,lastY=0,targetX=0,targetY=0;const el=renderer.domElement;el.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId)});el.addEventListener('pointerup',()=>drag=false);el.addEventListener('pointermove',e=>{if(!drag)return;targetY+=(e.clientX-lastX)*.006;targetX+=(e.clientY-lastY)*.004;lastX=e.clientX;lastY=e.clientY});
+function rebloom(){const now=performance.now()/1000;for(const a of animated){a.obj.scale.y=.001;a.obj.userData.start=now+a.delay;}}
+document.querySelector('#bloom').addEventListener('click',rebloom);document.querySelector('#turn').addEventListener('click',e=>{auto=!auto;e.currentTarget.textContent='AUTO ROTATE · '+(auto?'ON':'OFF')});
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(auto&&!drag)targetY=Math.sin(t*.16)*.12+bouquet.rotation.y+.0015;bouquet.rotation.y+=(targetY-bouquet.rotation.y)*.035;bouquet.rotation.x+=(targetX-bouquet.rotation.x)*.035;for(const a of animated){if(a.obj.userData.start===undefined)a.obj.userData.start=performance.now()/1000+a.delay;const p=THREE.MathUtils.clamp((performance.now()/1000-a.obj.userData.start)/1.6,0,1);const eased=1-Math.pow(1-p,3);a.obj.scale.y=a.sy*eased;a.obj.scale.x=a.sx*(.15+.85*eased);}flyers.forEach((f,i)=>{f.g.position.y+=Math.sin(t*1.1+f.phase)*.0009;f.g.position.x+=Math.cos(t*.65+f.phase)*.0012;f.g.rotation.z=Math.sin(t*1.5+f.phase)*.12;f.g.rotation.y=Math.sin(t*1.1+f.phase)*.2});dust.rotation.z=t*.008;renderer.render(scene,camera)}
+rebloom();animate();setTimeout(()=>document.querySelector('#loading').classList.add('hide'),900);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))});
+</script></body></html>
