@@ -1,56 +1,131 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Words in Bloom — A Bouquet of Love</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08090d">
+<title>WORLD IN BLOOM — A bouquet made of words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Ethiopic:wght@400;600&family=Noto+Sans+Georgian:wght@400;600&family=Noto+Sans+Hebrew:wght@400;600&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Noto+Sans+Khmer:wght@400;600&family=Noto+Sans+Lao:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans+Tibetan:wght@400;600&family=Noto+Sans:wght@400;600&display=swap">
 <style>
-:root{--ivory:#f5f0df;--gold:#c9b98c;--muted:#a9a18f}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050608;color:var(--ivory);font-family:Georgia,'Noto Serif Thai',serif}#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}.veil{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 20%,rgba(0,0,0,.22) 72%,#020304 130%)}.top{position:fixed;top:clamp(20px,5vh,52px);left:0;right:0;text-align:center;pointer-events:none;padding:0 16px}.eyebrow{font:10px/1.5 Arial,sans-serif;letter-spacing:.42em;color:#c6b991;text-transform:uppercase}.top h1{font-weight:400;font-size:clamp(26px,5vw,48px);letter-spacing:.09em;margin:10px 0 5px;text-shadow:0 0 25px #b5a67b55}.sub{font-size:12px;letter-spacing:.15em;color:#aaa391}.bottom{position:fixed;bottom:clamp(18px,4vh,38px);left:0;right:0;text-align:center;pointer-events:none}.message{font-size:clamp(13px,2vw,17px);letter-spacing:.08em;color:#e7dfc9;text-shadow:0 0 18px #fff5}.hint{font:9px Arial,sans-serif;letter-spacing:.22em;color:#817b6d;margin-top:12px}.controls{position:fixed;right:18px;bottom:22px;display:flex;gap:8px;pointer-events:auto}.controls button{border:1px solid #b9ad8a55;background:#0c0d0e99;color:#d9d0b9;border-radius:30px;padding:9px 13px;font:10px Arial,sans-serif;letter-spacing:.12em;backdrop-filter:blur(8px)}.controls button:active{background:#353126}.loading{position:fixed;inset:0;display:grid;place-items:center;background:#050608;z-index:5;transition:opacity 1s}.loading.hide{opacity:0;pointer-events:none}.loading span{font:10px Arial,sans-serif;letter-spacing:.35em;color:#c8b98f}.grain{position:fixed;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
-@media(max-width:600px){.controls{right:50%;transform:translateX(50%);bottom:12px}.bottom{bottom:65px}.top{top:22px}}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08090d;color:#f3ecdf}
+body{font-family:"Cormorant Garamond",serif}#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 20%,#08090d40 60%,#030407 110%)}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+.top{position:fixed;top:4.2vh;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 25px #000}.eyebrow{font:9px Arial,sans-serif;letter-spacing:.55em;color:#c9b990}.top h1{font-weight:400;font-size:clamp(32px,5.5vw,62px);letter-spacing:.16em;margin:8px 0 0}.top p{font-size:13px;letter-spacing:.23em;color:#bcb4a5;margin:0}
+.bottom{position:fixed;bottom:4.3vh;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 20px #000}.phrase{font-size:clamp(15px,2vw,22px);letter-spacing:.06em;color:#f0e7d7}.hint{font:8px Arial,sans-serif;letter-spacing:.38em;color:#a59a84;margin-top:9px}
+.controls{position:fixed;right:18px;bottom:18px;display:flex;gap:8px}.controls button{background:#15161bc9;color:#e9dfca;border:1px solid #d5c49a66;border-radius:30px;padding:10px 15px;font:9px Arial,sans-serif;letter-spacing:.17em;backdrop-filter:blur(12px)}.controls button:active{background:#51452d}
+.loading{position:fixed;inset:0;background:#08090d;display:grid;place-items:center;z-index:4;transition:opacity 1.5s}.loading span{font:9px Arial,sans-serif;letter-spacing:.5em;color:#d6c59e}.loading.done{opacity:0;pointer-events:none}
+@media(max-width:650px){.top{top:24px}.eyebrow{font-size:7px;letter-spacing:.38em}.top p{font-size:10px}.bottom{bottom:78px}.controls{left:0;right:0;justify-content:center;bottom:14px}}
 </style>
 </head>
 <body>
-<div id="scene"></div><div class="veil"></div><div class="grain"></div>
-<header class="top"><div class="eyebrow">A LITTLE UNIVERSE MADE OF WORDS</div><h1>Words in Bloom</h1><div class="sub">every letter is a little piece of love</div></header>
-<footer class="bottom"><div class="message">“ถ้อยคำทุกคำที่มีให้เธอ จะผลิบานอยู่ตรงนี้เสมอ”</div><div class="hint">DRAG TO TURN · TOUCH TO EXPLORE</div></footer>
-<div class="controls"><button id="bloom">REBLOOM</button><button id="turn">AUTO ROTATE · ON</button></div>
-<div class="loading" id="loading"><span>GROWING A BOUQUET OF WORDS…</span></div>
+<div id="scene"></div><div class="vignette"></div><div class="grain"></div>
+<header class="top"><div class="eyebrow">A GARDEN WRITTEN BY THE WORLD</div><h1>WORLD IN BLOOM</h1><p>one bouquet · countless ways to say love</p></header>
+<footer class="bottom"><div class="phrase">รัก · Love · 愛 · 사랑 · حب · प्रेम · სიყვარული · אהבה · Любовь</div><div class="hint">DRAG TO TURN · WATCH THE WORDS BLOOM</div></footer>
+<div class="controls"><button id="rebloom">BLOOM AGAIN</button><button id="rotation">ROTATION · ON</button></div>
+<div class="loading" id="loading"><span>GATHERING WORDS FROM AROUND THE WORLD…</span></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const host=document.querySelector('#scene');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x050608);
-const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,0,12.8);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
-scene.add(new THREE.AmbientLight(0xdfe5ef,1.55));const key=new THREE.PointLight(0xffe9c5,75,30);key.position.set(-3,5,7);scene.add(key);const rim=new THREE.PointLight(0xbac9e8,40,25);rim.position.set(4,1,-4);scene.add(rim);
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+await document.fonts.ready;
+const host=document.querySelector("#scene");
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x08090d);
+const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,.15,15.5);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.45));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;host.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xe9e6df,1.45));
+const key=new THREE.PointLight(0xffe5bd,100,32);key.position.set(-4,5,8);scene.add(key);
+const rim=new THREE.PointLight(0xc5d9ff,85,30);rim.position.set(5,2,-5);scene.add(rim);
+const low=new THREE.PointLight(0xfff4df,35,20);low.position.set(0,-4,5);scene.add(low);
 const bouquet=new THREE.Group();scene.add(bouquet);
-const words=['รักเธอ','คิดถึง','always','forever','you are my moon','ที่รัก','อยู่ตรงนี้','ใจของฉัน','my dear','แสงดาว','อบอุ่น','เพียงเธอ','รักเสมอ','ดวงใจ','ละมุน','with love'];
-const goldWords=['รัก','เธอ','ดาว','แสง','ใจ','always','forever'];
-function textTexture(text,color='#f7f2e4',fontSize=58){const c=document.createElement('canvas');c.width=1024;c.height=128;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.font=`500 ${fontSize}px Georgia, 'Noto Serif Thai', serif`;x.textAlign='center';x.textBaseline='middle';x.shadowColor=color;x.shadowBlur=7;x.fillStyle=color;x.fillText(text,512,65,1000);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;return t}
-const mats={white:new THREE.MeshBasicMaterial({map:textTexture('รักเธอ  ·  always  ·  คิดถึง  ·  forever  ·  ใจของฉัน  ·  ', '#f7f2e6'),transparent:true,depthWrite:false,side:THREE.DoubleSide}),gold:new THREE.MeshBasicMaterial({map:textTexture('with love  ✦  รักเสมอ  ✦  you are my moon  ✦  ', '#d9c99d'),transparent:true,depthWrite:false,side:THREE.DoubleSide}),soft:new THREE.MeshBasicMaterial({map:textTexture('ดวงใจ  ·  ละมุน  ·  อยู่ตรงนี้  ·  ', '#d9d5cb'),transparent:true,depthWrite:false,side:THREE.DoubleSide})};
-const plane=new THREE.PlaneGeometry(1,1);
-function strip(parent,mat,pos,scale,rot=0){const m=new THREE.Mesh(plane,mat);m.position.set(...pos);m.scale.set(scale[0],scale[1],1);m.rotation.z=rot;parent.add(m);return m}
-const animated=[];
-function petal(flower,angle,length,width,delay,mat){const g=new THREE.Group();g.rotation.z=angle;flower.add(g);for(let j=0;j<12;j++){const t=.12+j*.068;const w=Math.pow(Math.sin(Math.PI*t),.72)*width;const y=t*length;const curve=-.10*t*t;const row=strip(g,mat,[curve,y,.035+j*.001],[Math.max(.12,w*2.05),.105,1],-.08*t);row.userData.baseY=y;row.userData.delay=delay+j*.018;row.userData.baseScaleX=Math.max(.12,w*2.05);row.scale.y=.001;animated.push({obj:row,delay:row.userData.delay,sx:row.userData.baseScaleX,sy:.105});}return g}
-function flower(x,y,z,size,petals,phase){const f=new THREE.Group();f.position.set(x,y,z);f.scale.setScalar(size);bouquet.add(f);for(let i=0;i<petals;i++)petal(f,i*Math.PI*2/petals,1.55+(i%2)*.18,.43,phase+i*.055,i%3===0?mats.gold:mats.white);const center=new THREE.Group();f.add(center);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;strip(center,mats.gold,[Math.cos(a)*.13,Math.sin(a)*.13,.12],[.28,.055],a)}strip(center,mats.soft,[0,0,.15],[.34,.09]);return f}
-// Flowers are built from transparent text rows only: no solid petal meshes.
-flower(-1.45,.75,.2,1.05,8,.15);flower(0,1.15,0,1.23,9,.28);flower(1.45,.55,.1,.93,7,.38);flower(-.55,-.1,-.25,.78,8,.5);flower(.78,-.25,-.18,.72,8,.62);
-// Curving typography stems
-function textCurve(points,mat,count=26,width=.42){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));for(let i=0;i<count;i++){const t=i/(count-1),p=curve.getPoint(t),tan=curve.getTangent(t);const a=Math.atan2(tan.y,tan.x);const m=strip(bouquet,mat,[p.x,p.y,p.z],[width,.07],a);m.material=mat;}}
-textCurve([[-1.45,.72,.05],[-1.25,-.3,.05],[-.48,-2.55,.1]],mats.gold,35,.44);textCurve([[0,1.12,0],[.12,-.35,.1],[.05,-2.65,.1]],mats.white,38,.5);textCurve([[1.45,.52,.08],[1.2,-.65,.1],[.45,-2.55,.1]],mats.gold,35,.43);textCurve([[-.55,-.1,-.1],[-.5,-1.1,.1],[-.4,-2.55,.1]],mats.soft,25,.35);textCurve([[.78,-.25,-.12],[.72,-1.2,.1],[.38,-2.55,.1]],mats.soft,24,.35);
-// Leaves: text rows fan out into leaf silhouettes.
-function leaf(x,y,angle,s){const g=new THREE.Group();g.position.set(x,y,.15);g.rotation.z=angle;g.scale.setScalar(s);bouquet.add(g);for(let i=0;i<9;i++){const t=(i+1)/10,w=Math.sin(Math.PI*t)*.42;const m=strip(g,i%2?mats.soft:mats.gold,[0,t*.8,0],[w*2,.065],0);m.scale.y=.001;animated.push({obj:m,delay:.75+i*.012,sx:w*2,sy:.065})}}
-leaf(-.7,-1.2,2.7,1);leaf(.45,-1.4,.42,.9);leaf(-1.05,-.7,2.3,.7);leaf(.95,-.9,.75,.72);
-// Ribbon loops and tails made of flowing text strips.
-function ribbon(points,mat){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));for(let i=0;i<30;i++){const t=i/29,p=curve.getPoint(t),tan=curve.getTangent(t);strip(bouquet,mat,[p.x,p.y,p.z],[.34,.09],Math.atan2(tan.y,tan.x));}}
-ribbon([[-.25,-1.72,.5],[-1.1,-1.25,.5],[-1.25,-1.75,.5],[-.55,-1.95,.5]],mats.gold);ribbon([[.22,-1.72,.5],[1.05,-1.25,.5],[1.22,-1.7,.5],[.55,-1.96,.5]],mats.gold);ribbon([[-.18,-1.85,.5],[-.5,-2.3,.5],[-.65,-2.7,.5]],mats.white);ribbon([[.18,-1.85,.5],[.52,-2.3,.5],[.7,-2.7,.5]],mats.white);
-// Moths and butterflies: wings are separate text rows, never solid wing shapes.
-const flyers=[];function moth(x,y,z,scale,phase){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale);scene.add(g);for(const side of [-1,1]){for(let j=0;j<8;j++){const t=(j+1)/9,w=Math.sin(Math.PI*t)*.43;const row=strip(g,j%2?mats.soft:mats.white,[side*(.12+w*.48),t*.48,.02+j*.001],[w,.055],side*.42);row.rotation.y=side*.15;}}strip(g,mats.gold,[0,0,.08],[.12,.42],0);flyers.push({g,phase});}
-moth(-2.6,.2,1.2,.7,.2);moth(2.45,1.65,.8,.55,2.2);moth(2.2,-.9,1.4,.42,4.1);
-// Floating typographic dust
-const dust=new THREE.Group();scene.add(dust);for(let i=0;i<42;i++){const a=strip(dust,i%4?mats.soft:mats.gold,[(Math.random()-.5)*8,(Math.random()-.5)*6,-1-Math.random()*2],[.15+Math.random()*.2,.035],Math.random());a.material.opacity=.35+Math.random()*.4;}
-let auto=true,drag=false,lastX=0,lastY=0,targetX=0,targetY=0;const el=renderer.domElement;el.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId)});el.addEventListener('pointerup',()=>drag=false);el.addEventListener('pointermove',e=>{if(!drag)return;targetY+=(e.clientX-lastX)*.006;targetX+=(e.clientY-lastY)*.004;lastX=e.clientX;lastY=e.clientY});
-function rebloom(){const now=performance.now()/1000;for(const a of animated){a.obj.scale.y=.001;a.obj.userData.start=now+a.delay;}}
-document.querySelector('#bloom').addEventListener('click',rebloom);document.querySelector('#turn').addEventListener('click',e=>{auto=!auto;e.currentTarget.textContent='AUTO ROTATE · '+(auto?'ON':'OFF')});
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(auto&&!drag)targetY=Math.sin(t*.16)*.12+bouquet.rotation.y+.0015;bouquet.rotation.y+=(targetY-bouquet.rotation.y)*.035;bouquet.rotation.x+=(targetX-bouquet.rotation.x)*.035;for(const a of animated){if(a.obj.userData.start===undefined)a.obj.userData.start=performance.now()/1000+a.delay;const p=THREE.MathUtils.clamp((performance.now()/1000-a.obj.userData.start)/1.6,0,1);const eased=1-Math.pow(1-p,3);a.obj.scale.y=a.sy*eased;a.obj.scale.x=a.sx*(.15+.85*eased);}flyers.forEach((f,i)=>{f.g.position.y+=Math.sin(t*1.1+f.phase)*.0009;f.g.position.x+=Math.cos(t*.65+f.phase)*.0012;f.g.rotation.z=Math.sin(t*1.5+f.phase)*.12;f.g.rotation.y=Math.sin(t*1.1+f.phase)*.2});dust.rotation.z=t*.008;renderer.render(scene,camera)}
-rebloom();animate();setTimeout(()=>document.querySelector('#loading').classList.add('hide'),900);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))});
+const languages=[
+["ไทย","รักเธอ","Noto Sans Thai"],["ລາວ","ຮັກເຈົ້າ","Noto Sans Lao"],["ខ្មែរ","ខ្ញុំស្រឡាញ់អ្នក","Noto Sans Khmer"],["မြန်မာ","မင်းကိုချစ်တယ်","Noto Sans Myanmar"],
+["Tiếng Việt","Tôi yêu bạn","Noto Sans"],["日本語","愛してる","Noto Sans JP"],["中文","我爱你","Noto Sans SC"],["한국어","사랑해","Noto Sans KR"],["Монгол","Би чамд хайртай","Noto Sans"],
+["བོད་སྐད","ང་ཁྱེད་རང་ལ་དགའ།","Noto Sans Tibetan"],["हिन्दी","मैं तुमसे प्यार करता हूँ","Noto Sans Devanagari"],["বাংলা","আমি তোমাকে ভালোবাসি","Noto Sans Bengali"],["தமிழ்","நான் உன்னை காதலிக்கிறேன்","Noto Sans Tamil"],["తెలుగు","నేను నిన్ను ప్రేమిస్తున్నాను","Noto Sans Telugu"],["नेपाली","म तिमीलाई माया गर्छु","Noto Sans Devanagari"],["සිංහල","මම ඔයාට ආදරෙයි","Noto Sans Sinhala"],["اردو","مجھے تم سے محبت ہے","Noto Sans Arabic"],
+["English","I love you","Noto Sans"],["Français","Je t’aime","Noto Sans"],["Español","Te quiero","Noto Sans"],["Português","Eu te amo","Noto Sans"],["Italiano","Ti amo","Noto Sans"],["Deutsch","Ich liebe dich","Noto Sans"],["Nederlands","Ik hou van jou","Noto Sans"],["Svenska","Jag älskar dig","Noto Sans"],["Norsk","Jeg elsker deg","Noto Sans"],["Dansk","Jeg elsker dig","Noto Sans"],["Íslenska","Ég elska þig","Noto Sans"],["Suomi","Rakastan sinua","Noto Sans"],["Eesti","Ma armastan sind","Noto Sans"],["Latviešu","Es tevi mīlu","Noto Sans"],["Lietuvių","Aš tave myliu","Noto Sans"],["Polski","Kocham cię","Noto Sans"],["Čeština","Miluji tě","Noto Sans"],["Slovenčina","Ľúbim ťa","Noto Sans"],["Magyar","Szeretlek","Noto Sans"],["Română","Te iubesc","Noto Sans"],["Ελληνικά","Σ’ αγαπώ","Noto Sans"],["Русский","Я тебя люблю","Noto Sans"],["Українська","Я тебе кохаю","Noto Sans"],["Български","Обичам те","Noto Sans"],["Српски","Волим те","Noto Sans"],["ქართული","მიყვარხარ","Noto Sans Georgian"],["Հայերեն","Ես քեզ սիրում եմ","Noto Sans"],["Türkçe","Seni seviyorum","Noto Sans"],
+["العربية","أحبك","Noto Sans Arabic"],["فارسی","دوستت دارم","Noto Sans Arabic"],["עברית","אני אוהב אותך","Noto Sans Hebrew"],["አማርኛ","እወድሃለሁ","Noto Sans Ethiopic"],["Kiswahili","Nakupenda","Noto Sans"],["Yorùbá","Mo nífẹ̀ẹ́ rẹ","Noto Sans"],["isiZulu","Ngiyakuthanda","Noto Sans"],["Soomaali","Waan ku jeclahay","Noto Sans"],["Afrikaans","Ek is lief vir jou","Noto Sans"],
+["Bahasa Indonesia","Aku cinta kamu","Noto Sans"],["Bahasa Melayu","Saya sayang awak","Noto Sans"],["Filipino","Mahal kita","Noto Sans"],["မြန်မာစာ","အချစ်","Noto Sans Myanmar"],["Māori","Aroha ahau ki a koe","Noto Sans"],["Gagana Sāmoa","Ou te alofa ia te oe","Noto Sans"],["ʻŌlelo Hawaiʻi","Aloha au iā ʻoe","Noto Sans"]
+];
+const colors=["#fff9ed","#f4ead8","#e8dfd0","#d8c7a3","#fff1dc","#e3e8ed"];
+const ribbons=[];
+function textureFor(index){
+ const c=document.createElement("canvas");c.width=2048;c.height=112;const ctx=c.getContext("2d");ctx.textBaseline="middle";
+ let x=0,n=index;
+ while(x<c.width+200){
+  const item=languages[n%languages.length],font=item[2];
+  ctx.font=`${n%4===0?34:30}px "${font}", serif`;
+  ctx.fillStyle=(n%7===0)?"#d8c49a":colors[n%colors.length];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=4;
+  const word=item[1]+"   ·   ";ctx.fillText(word,x,58);x+=ctx.measureText(word).width+24;n++;
+ }
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;return tex;
+}
+const materials=Array.from({length:24},(_,i)=>new THREE.MeshBasicMaterial({map:textureFor(i*2),transparent:true,opacity:.98,side:THREE.DoubleSide,depthWrite:false}));
+function textLine(parent,curve,width,material,delay=0,segments=22){
+ const vertices=[],uv=[],indices=[];
+ for(let i=0;i<=segments;i++){const t=i/segments,p=curve.getPoint(t),tan=curve.getTangent(t),normal=new THREE.Vector3(-tan.y,tan.x,0).normalize().multiplyScalar(width/2);vertices.push(p.x+normal.x,p.y+normal.y,p.z+normal.z,p.x-normal.x,p.y-normal.y,p.z-normal.z);uv.push(t,0,t,1);if(i<segments){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2)}}
+ const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));geo.setIndex(indices);geo.computeVertexNormals();
+ const mesh=new THREE.Mesh(geo,material);mesh.scale.set(.001,.001,.001);parent.add(mesh);ribbons.push({mesh,delay});return mesh;
+}
+// Each petal is a fan of separate curved text ribbons. There is deliberately no solid petal underneath.
+function makePetal(flower,angle,length,width,seed,tilt=0){
+ const g=new THREE.Group();g.rotation.z=angle;g.rotation.x=tilt;flower.add(g);
+ for(let row=0;row<21;row++){
+  const t=.09+row*.041,edge=Math.pow(Math.sin(Math.PI*t),.78),half=width*edge;
+  const y=t*length,z=.045+Math.sin(t*Math.PI)*.24+row*.001;
+  const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-half,y,z),new THREE.Vector3(0,y+.035*Math.sin(t*8),z+.025),new THREE.Vector3(half,y,z));
+  textLine(g,curve,.038+(row%3)*.006,materials[(seed+row)%materials.length],.2+seed*.018+row*.009,16);
+ }
+ // Edge filaments are also letter strips, giving the petal a crisp silhouette.
+ for(const side of [-1,1]){const pts=[];for(let k=0;k<=12;k++){const t=.08+k*.073,w=width*Math.pow(Math.sin(Math.PI*t),.78);pts.push(new THREE.Vector3(side*w,t*length,.05+Math.sin(t*Math.PI)*.24))}textLine(g,new THREE.CatmullRomCurve3(pts),.026,materials[(seed+4)%materials.length],.55,24)}
+}
+function flower(x,y,z,size,petals,seed,kind=0){
+ const f=new THREE.Group();f.position.set(x,y,z);f.scale.setScalar(size);bouquet.add(f);
+ for(let i=0;i<petals;i++){const a=i*Math.PI*2/petals+(kind%2)*.12;makePetal(f,a,1.45+(i%3)*.13,.38+(i%2)*.06,seed+i,((i%3)-1)*.08)}
+ // center: tightly wound text spirals
+ for(let r=0;r<3;r++)for(let j=0;j<12;j++){const a=j*Math.PI/6+r*.17,rad=.055+r*.055,pts=[];for(let k=0;k<=12;k++){const q=k/12*Math.PI*1.5;pts.push(new THREE.Vector3(Math.cos(a+q)*rad,Math.sin(a+q)*rad,.34+r*.018))}textLine(f,new THREE.CatmullRomCurve3(pts),.033,materials[(seed+r+j)%materials.length],.65,14)}
+ return f;
+}
+flower(-1.75,.75,.1,1.05,9,1,0);flower(.08,1.05,.4,1.22,12,4,1);flower(1.9,.42,-.1,.91,8,8,2);flower(-.78,-.28,-.35,.72,8,11,3);flower(.92,-.35,-.3,.7,10,14,4);
+// Stems: curved strands of language ribbons, crossing in perspective.
+function stem(points,mat,w=.085){textLine(bouquet,new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),w,mat,.75,50)}
+stem([[-1.75,.75,.1],[-1.65,-.25,.25],[-1.18,-1.5,.65],[-.62,-2.8,.8]],materials[2],.105);
+stem([[.08,1.05,.4],[.08,-.35,.4],[.03,-1.65,.72],[0,-2.95,.8]],materials[5],.12);
+stem([[1.9,.42,-.1],[1.48,-.6,.2],[.82,-1.7,.62],[.4,-2.9,.8]],materials[9],.1);
+stem([[-.78,-.28,-.35],[-.8,-1.25,.35],[-.57,-2.2,.75]],materials[12],.075);
+stem([[.92,-.35,-.3],[.9,-1.2,.35],[.56,-2.2,.75]],materials[16],.075);
+// Leaves: a central spine plus paired branching letter-lines; no filled leaf mesh.
+function leaf(x,y,z,rotation,scale,seed){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=rotation;g.scale.setScalar(scale);bouquet.add(g);
+ const spine=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,.45,.08),new THREE.Vector3(0,1.02,.03)]);textLine(g,spine,.052,materials[seed],.82,24);
+ for(const side of [-1,1])for(let j=0;j<9;j++){const t=.12+j*.09,w=.43*Math.sin(Math.PI*t);const c=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,t,.04),new THREE.Vector3(side*w*.55,t+.08,.09),new THREE.Vector3(side*w,t+.14,.04));textLine(g,c,.038,materials[(seed+j+1)%materials.length],.86+j*.012,14)}
+}
+leaf(-1.12,-1.1,.2,2.6,1.05,3);leaf(.42,-1.32,.3,.48,.95,7);leaf(1.04,-.98,.2,.82,.82,10);leaf(-.4,-1.9,.35,2.9,.67,13);
+// Ribbon bow: two folded loops and two trailing tails, all made from language strips.
+function bow(points,mat,delay){textLine(bouquet,new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),.105,mat,delay,60)}
+bow([[-.06,-1.82,.88],[-.52,-1.5,1],[-1.02,-1.58,.8],[-.9,-1.98,.66],[-.36,-1.98,.9],[-.06,-1.82,.88]],materials[18],1);
+bow([[.06,-1.82,.88],[.52,-1.5,1],[1.02,-1.58,.8],[.9,-1.98,.66],[.36,-1.98,.9],[.06,-1.82,.88]],materials[20],1.03);
+bow([[-.08,-1.9,.84],[-.34,-2.3,.8],[-.49,-2.9,.7]],materials[21],1.06);bow([[.08,-1.9,.84],[.34,-2.3,.8],[.49,-2.9,.7]],materials[22],1.08);
+// Moths: delicate wings are built from fine text filaments, with a slim body.
+const moths=[];
+function moth(x,y,z,s,seed){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);scene.add(g);
+ for(const side of [-1,1])for(let j=0;j<15;j++){const t=(j+1)/16,reach=.18+.58*Math.sin(Math.PI*t);const c=new THREE.QuadraticBezierCurve3(new THREE.Vector3(side*.018,0,.03),new THREE.Vector3(side*reach*.5,t*.48,.06),new THREE.Vector3(side*reach,t*.82,.025));textLine(g,c,.022,materials[(seed+j)%materials.length],.95+j*.008,12)}
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.014,.025,.42,7),new THREE.MeshBasicMaterial({color:0xd8c79e}));body.rotation.x=Math.PI/2;body.position.z=.12;g.add(body);moths.push({g,seed});
+}
+moth(-3.05,.45,1.1,.72,2);moth(2.9,1.72,.1,.54,7);moth(2.6,-.9,1.2,.4,12);
+// A constellation of floating word fragments around the bouquet.
+const dust=new THREE.Group();scene.add(dust);
+for(let i=0;i<75;i++){const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:materials[i%materials.length].map,transparent:true,opacity:.18+Math.random()*.28,depthWrite:false}));sprite.position.set((Math.random()-.5)*9,(Math.random()-.5)*7,-1-Math.random()*3);sprite.scale.set(.25+Math.random()*.32,.028,1);dust.add(sprite)}
+let auto=true,drag=false,lastX=0,lastY=0,targetY=0,targetX=0;const canvas=renderer.domElement;
+canvas.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointerup",()=>drag=false);canvas.addEventListener("pointercancel",()=>drag=false);
+canvas.addEventListener("pointermove",e=>{if(!drag)return;targetY+=(e.clientX-lastX)*.006;targetX+=(e.clientY-lastY)*.004;lastX=e.clientX;lastY=e.clientY});
+function bloomAgain(){const now=performance.now()/1000;for(const r of ribbons){r.mesh.userData.start=now+r.delay;r.mesh.scale.set(.001,.001,.001)}}
+document.querySelector("#rebloom").onclick=bloomAgain;
+document.querySelector("#rotation").onclick=e=>{auto=!auto;e.currentTarget.textContent="ROTATION · "+(auto?"ON":"OFF")};
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(auto&&!drag)targetY+=.0007;bouquet.rotation.y+=(targetY-bouquet.rotation.y)*.035;bouquet.rotation.x+=(targetX-bouquet.rotation.x)*.035;
+ const now=performance.now()/1000;for(const r of ribbons){const start=r.mesh.userData.start??0,p=THREE.MathUtils.clamp((now-start)/1.4,0,1),ease=1-Math.pow(1-p,3);const s=.001+.999*ease;r.mesh.scale.set(s,s,s)}
+ moths.forEach(m=>{m.g.position.y+=Math.sin(t*1.1+m.seed)*.0011;m.g.position.x+=Math.cos(t*.75+m.seed)*.0012;m.g.rotation.z=Math.sin(t*1.3+m.seed)*.16;m.g.rotation.y=Math.sin(t+m.seed)*.22});
+ dust.rotation.z=t*.004;renderer.render(scene,camera)}
+bloomAgain();animate();setTimeout(()=>document.querySelector("#loading").classList.add("done"),1200);
+addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.45))});
 </script></body></html>
